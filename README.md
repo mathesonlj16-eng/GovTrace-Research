@@ -12,6 +12,8 @@ Organizations must keep AI systems aligned with evolving requirements. A policy 
 
 GovTrace connects versioned policy controls, system records, evidence, risk observations and human review so changes can be translated into traceable reassessment work.
 
+[View the demo walkthrough](docs/demo.md) · [Read the methodology](docs/methodology.md) · [Explore the architecture](docs/architecture.md)
+
 ## Working prototype
 
 ![GovTrace work queue with fictional reassessment tasks](screenshots/work-queue.png)
@@ -32,14 +34,14 @@ GovTrace connects versioned policy controls, system records, evidence, risk obse
 | 2021–2023 amendment replay | 218 of 218 developer-defined expected per-system changes matched, across 15 fictional systems |
 | Evidence-version regression after correction | 0 incorrectly carried-forward satisfied findings in the tested replay |
 
-**Read these with care.** The expected changes were written by the same developer who wrote the policy encodings. No independent answer key exists, so a full match shows the engine is consistent with the developer's own reading of the policy, not that the reading is correct. These are not independent validation, legal compliance certification, or evidence of production performance. See the [methodology](docs/methodology.md) and [research notes](docs/research.md).
+**Read these with care.** The expected changes were written by the same developer who wrote the policy encodings. Neither replay used an independently authored answer key. In the 2021–2023 replay, the developer committed the key before implementing the 2021 encoding and kept it frozen during testing. This reduces post-hoc fitting but cannot rule out shared interpretation errors. These are not independent validation, legal compliance certification, or evidence of production performance. See the [methodology](docs/methodology.md) and [research notes](docs/research.md).
 
 ## What I built
 
 - A full-stack TypeScript application: React front end, Express/Node.js API and PostgreSQL storage, run locally with Docker Compose.
 - A deterministic engine that evaluates versioned, section-linked policy controls against recorded evidence and compares policy versions per system.
 - Role-separated workflows (for example editor and reviewer accounts), with reviewer decisions stored separately from engine findings.
-- A bilingual (English/French) interface.
+- An English/French interface with machine-drafted translations; some engine messages, policy text and documentation remain English, and the French translations have not been independently reviewed.
 - Automated tests, including Playwright browser workflows, and a replay harness for historical policy amendments.
 
 ## Architecture
