@@ -4,7 +4,7 @@
 
 GovTrace explores a practical question: when a policy changes, how can an organization identify which AI systems, obligations and prior assessments need attention without losing the history of earlier decisions?
 
-Built independently by Lucas Matheson. This repository is a public research showcase, not the application source repository.
+Built independently by Lucas Matheson. This repository is a public research showcase: documentation, methodology and screenshots. The prototype's source code is kept in a separate private repository.
 
 ## The problem
 
@@ -28,11 +28,19 @@ GovTrace connects versioned policy controls, system records, evidence, risk obse
 
 | Developer-run experiment | Recorded result |
 | --- | --- |
-| 2023–2025 Directive on Automated Decision-Making amendment replay | 386/386 expected per-system changes matched across 14 fictional systems |
-| 2021–2023 amendment replay | 218/218 expected per-system changes matched across 15 fictional systems |
+| 2023–2025 Directive on Automated Decision-Making amendment replay | 386 of 386 developer-defined expected per-system changes matched, across 14 fictional systems |
+| 2021–2023 amendment replay | 218 of 218 developer-defined expected per-system changes matched, across 15 fictional systems |
 | Evidence-version regression after correction | 0 incorrectly carried-forward satisfied findings in the tested replay |
 
-These are bounded results against developer-authored expected outputs, not independent validation, legal compliance certification, or evidence of production performance. See [research notes](docs/research.md) for scope and limitations.
+**Read these with care.** The expected changes were written by the same developer who wrote the policy encodings. No independent answer key exists, so a full match shows the engine is consistent with the developer's own reading of the policy, not that the reading is correct. These are not independent validation, legal compliance certification, or evidence of production performance. See the [methodology](docs/methodology.md) and [research notes](docs/research.md).
+
+## What I built
+
+- A full-stack TypeScript application: React front end, Express/Node.js API and PostgreSQL storage, run locally with Docker Compose.
+- A deterministic engine that evaluates versioned, section-linked policy controls against recorded evidence and compares policy versions per system.
+- Role-separated workflows (for example editor and reviewer accounts), with reviewer decisions stored separately from engine findings.
+- A bilingual (English/French) interface.
+- Automated tests, including Playwright browser workflows, and a replay harness for historical policy amendments.
 
 ## Architecture
 
@@ -51,13 +59,15 @@ flowchart TD
 
 The assessment logic is deterministic. The prototype supports review; it does not autonomously decide legal compliance.
 
-[Architecture overview](docs/architecture.md) · [Research notes](docs/research.md) · [Demonstration walkthrough](docs/demo.md)
+[Architecture overview](docs/architecture.md) · [Methodology](docs/methodology.md) · [Research notes](docs/research.md) · [Demonstration walkthrough](docs/demo.md)
 
 ## Project status
 
 Independent research prototype under active development. Screenshots and test portfolios use fictional data. Policy encodings require qualified review. Continuous automated monitoring of external policy sources and enterprise-scale deployment are not established by these results.
 
-The implementation is not open source or publicly deployed. This repository contains selected documentation and screenshots only; no application code or raw validation artifacts are distributed.
+## Reproducing the results
+
+The results above cannot be reproduced from this repository alone. The implementation is not open source or publicly deployed, and no application code or raw replay artifacts are distributed here. The [methodology](docs/methodology.md) describes how the replays were run, so the approach can be assessed even though the run itself cannot be repeated from these files.
 
 ## Author
 

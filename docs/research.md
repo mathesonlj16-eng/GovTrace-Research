@@ -21,9 +21,9 @@ This is a bounded regression result, not a guarantee that every future policy am
 
 ## Limits and further research
 
-- Developer-authored encodings and expected outcomes may share assumptions. Independent qualified review and broader datasets are needed.
+- The encodings and the expected outcomes were written by the same developer and may share assumptions. No independent answer key exists, and the results have not been checked by an independent reviewer.
 - Policy text must be interpreted and encoded; GovTrace does not automatically interpret law or guarantee legal applicability.
 - The portfolios are fictional; these results do not establish performance in a live regulated organization.
 - Comparative advantages, production scalability and generalization require further study.
 
-This is a summary of selected developer-run tests. Raw results and implementation are not distributed in this showcase, so the experiments cannot be independently reproduced from this repository alone.
+This is a summary of selected developer-run tests. See the [methodology](methodology.md) for how they were run. Raw results and implementation are not distributed in this showcase, so the experiments cannot be independently reproduced from this repository alone.
