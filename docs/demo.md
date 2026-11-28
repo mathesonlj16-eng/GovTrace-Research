@@ -1,0 +1,27 @@
+# Demonstration walkthrough
+
+This walkthrough describes an existing local prototype workflow using fictional systems. It is not a hosted interactive demo or a video recording.
+
+## 1. Inspect a policy change
+
+![Policy change impact view](../screenshots/policy-impact.png)
+
+A reviewer compares two encoded versions of a policy. The example shows two of six fictional registered systems flagged for reassessment after scope exclusions change. Four systems have no identified change in the comparison.
+
+The displayed flags are prompts for human review, not determinations of compliance.
+
+## 2. Create reassessment tasks
+
+The reviewer saves the comparison and creates tasks with a due date for the affected systems. The original comparison remains available.
+
+## 3. Work through assigned changes
+
+![Reassessment work queue](../screenshots/work-queue.png)
+
+The system owner sees assigned work, policy version, reason and deadline. This example also includes tasks from a separate fictional policy comparison.
+
+## 4. Review and retain the outcome
+
+The owner can record updated evidence and submit a new assessment. A reviewer records a separate decision and rationale. Earlier assessment records are retained.
+
+The workflow demonstrates a possible approach to keeping system governance aligned with evolving encoded requirements. It does not establish that the system automatically monitors external publications or can certify compliance.
