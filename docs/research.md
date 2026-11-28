@@ -11,7 +11,7 @@ The developer encoded historical versions of Canada's [Directive on Automated De
 | 2023 to 2025 | 14 | 386 | 386 |
 | 2021 to 2023 | 15 | 218 | 218 |
 
-The counts are control-level changes applicable to individual fictional systems, not counts of distinct statutory amendments or real-world systems. Results reflect the tested encodings and expected keys; they are not estimates of general accuracy.
+Both replays reported no extra per-system changes relative to their respective keys. The counts are control-level changes applicable to individual fictional systems, not counts of distinct statutory amendments or real-world systems. Results reflect the tested encodings and expected keys; they are not estimates of general accuracy.
 
 ## Evidence-version regression
 
@@ -21,9 +21,9 @@ This is a bounded regression result, not a guarantee that every future policy am
 
 ## Limits and further research
 
-- Developer-authored encodings and expected outcomes may share assumptions. Independent qualified review and broader datasets are needed.
+- The encodings and the expected outcomes were written by the same developer and may share assumptions. Neither replay used an independently authored key. The second replay committed its key before the earlier policy encoding was implemented and retained it unchanged through testing; that safeguard does not eliminate shared interpretation errors.
 - Policy text must be interpreted and encoded; GovTrace does not automatically interpret law or guarantee legal applicability.
 - The portfolios are fictional; these results do not establish performance in a live regulated organization.
 - Comparative advantages, production scalability and generalization require further study.
 
-This is a summary of selected developer-run tests. Raw results and implementation are not distributed in this showcase, so the experiments cannot be independently reproduced from this repository alone.
+This is a summary of selected developer-run tests. See the [methodology](methodology.md) for how they were run. Raw results and implementation are not distributed in this showcase, so the experiments cannot be independently reproduced from this repository alone.

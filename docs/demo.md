@@ -8,7 +8,7 @@ This walkthrough describes an existing local prototype workflow using fictional 
 
 A reviewer compares two encoded versions of a policy. The example shows two of six fictional registered systems flagged for reassessment after scope exclusions change. Four systems have no identified change in the comparison.
 
-The displayed flags are prompts for human review, not determinations of compliance.
+The displayed flags are prompts for human review, not determinations of compliance. The practical benefit being investigated is targeted review: systems with no identified change in the comparison do not receive reassessment tasks from that comparison merely because a new policy version exists.
 
 ## 2. Create reassessment tasks
 
