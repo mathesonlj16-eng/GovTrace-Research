@@ -24,7 +24,7 @@ The recorded artifact retains two fingerprinted revisions and an explicit system
 
 ![Shared evidence workspace](../screenshots/current/shared-evidence.png)
 
-[French workspace](../screenshots/current/shared-evidence-fr.png) (some status text remains English) Â· [Mobile workspace](../screenshots/current/shared-evidence-mobile.png)
+[French workspace](../screenshots/current/shared-evidence-fr.png) (some status text remains English) · [Mobile workspace](../screenshots/current/shared-evidence-mobile.png)
 
 ### Policy source comparison
 
@@ -50,34 +50,33 @@ A manually recorded fictional missing-input observation breaches its threshold. 
 
 ## Historical demonstration
 
-
 These are actual GovTrace application screenshots from the earlier fictional demonstration portfolio, captured November 10, 2026. They are not mockups or proof that the latest features have been visually accepted. All displayed systems and evidence references are fictional.
 
-## 1. Policy change impact
+### 1. Policy change impact
 
 Compare encoded policy revisions and identify which registered systems need reassessment.
 
 ![Policy change impact](../screenshots/policy-impact.png)
 
-## 2. Reassessment work queue
+### 2. Reassessment work queue
 
 Route affected systems to owners for review, with reasons, policy versions and due dates.
 
 ![Reassessment work queue](../screenshots/work-queue.png)
 
-## 3. Evidence-backed assessment and reviewer decision
+### 3. Evidence-backed assessment and reviewer decision
 
 The engine finding, lifecycle status and reviewer decision are distinct. Evidence references, certainty and recorded risk status remain visible.
 
 ![Reviewer decision and assessment](../screenshots/reviewer-decision.png)
 
-## 4. Risk measures and thresholds
+### 4. Risk measures and thresholds
 
 This historical example shows manually recorded fictional risk observations, a warning and a within-threshold result. It does not depict the newer native inference or drift calculations.
 
 ![Risk measures](../screenshots/risk-measures.png)
 
-## 5. French work queue
+### 5. French work queue
 
 The same fictional queue in French. This demonstrates localization, not independently validated translation quality.
 
