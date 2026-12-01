@@ -18,7 +18,15 @@ Built independently by Lucas Matheson. This public research showcase contains do
 - **Model-risk monitoring:** native evaluation of version-bound model outputs, drift, calibration, coverage, missingness and configured thresholds; scheduled MLflow collection and recovery.
 - **Operational telemetry:** opt-in windowed collection, durable acknowledgments and retries, monitoring health and alerts, controlled local retention and bounded deterministic checks of structured generated responses.
 
-[Architecture](docs/architecture.md) · [Research findings](docs/research.md) · [Methodology](docs/methodology.md) · [Demonstration](docs/demo.md) · [Current capability and evidence status](docs/status.md)
+[Screenshot gallery](docs/gallery.md) · [Architecture](docs/architecture.md) · [Research findings](docs/research.md) · [Methodology](docs/methodology.md) · [Demonstration](docs/demo.md) · [Current capability and evidence status](docs/status.md)
+
+### More views from the fictional demonstration
+
+| Assessment and review | Risk measures |
+| --- | --- |
+| [![Reviewer decision](screenshots/reviewer-decision.png)](docs/gallery.md#3-evidence-backed-assessment-and-reviewer-decision) | [![Risk measures](screenshots/risk-measures.png)](docs/gallery.md#4-risk-measures-and-thresholds) |
+
+[See the full visual walkthrough, including policy impact and French localization](docs/gallery.md). These images predate the latest integrated release.
 
 ## Selected research results
 
