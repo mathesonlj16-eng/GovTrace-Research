@@ -8,9 +8,9 @@ Built independently by Lucas Matheson. This public research showcase contains do
 
 ## Working prototype
 
-![GovTrace work queue with fictional reassessment tasks](screenshots/work-queue.png)
+![GovTrace governance overview with fictional records](screenshots/current/governance-overview.png)
 
-*Actual earlier prototype screenshot using fictional systems and demonstration accounts; it does not depict every current feature.*
+*Actual application screenshot captured 2026-12-01 in a fictional laboratory portfolio. Scheduled source monitoring is disabled in this example.*
 
 - **Policy monitoring and impact:** opt-in monitoring of selected official Canadian federal AI governance sources, versioned policy controls, per-system applicability and targeted reassessment. Source observations are not automatic legal interpretations or policy publication.
 - **Evidence lifecycle:** immutable evidence revisions and explicit system/control bindings, scoped impact previews, reviewer-confirmed compatibility, withdrawal, assessment currency and controlled retention/disposition.
@@ -22,11 +22,11 @@ Built independently by Lucas Matheson. This public research showcase contains do
 
 ### More views from the fictional demonstration
 
-| Assessment and review | Risk measures |
+| Evidence change impact | Reassessment work |
 | --- | --- |
-| [![Reviewer decision](screenshots/reviewer-decision.png)](docs/gallery.md#3-evidence-backed-assessment-and-reviewer-decision) | [![Risk measures](screenshots/risk-measures.png)](docs/gallery.md#4-risk-measures-and-thresholds) |
+| [![Evidence revision preview](screenshots/current/evidence-impact-preview.png)](docs/gallery.md#evidence-revision-impact) | [![Reassessment queue](screenshots/current/reassessment-queue.png)](docs/gallery.md#batched-policy-reassessment) |
 
-[See the full visual walkthrough, including policy impact and French localization](docs/gallery.md). These images predate the latest integrated release.
+[See the full visual walkthrough](docs/gallery.md), including source comparison, risk review, French and mobile captures, and historical examples.
 
 ## Selected research results
 
