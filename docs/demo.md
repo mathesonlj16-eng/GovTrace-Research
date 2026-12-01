@@ -1,6 +1,6 @@
 # Demonstration walkthrough
 
-This walkthrough describes an existing local prototype workflow using fictional systems. It is not a hosted interactive demo or a video recording.
+This walkthrough describes an earlier local prototype workflow using fictional systems. The screenshots are historical and do not show all current functionality. It is not a hosted interactive demo or a video recording.
 
 ## 1. Inspect a policy change
 
@@ -24,4 +24,10 @@ The system owner sees assigned work, policy version, reason and deadline. This e
 
 The owner can record updated evidence and submit a new assessment. A reviewer records a separate decision and rationale. Earlier assessment records are retained.
 
-The workflow demonstrates a possible approach to keeping system governance aligned with evolving encoded requirements. It does not establish that the system automatically monitors external publications or can certify compliance.
+The workflow demonstrates a possible approach to keeping system governance aligned with evolving encoded requirements. This walkthrough does not itself validate external monitoring or certify compliance.
+
+## Beyond the screenshots
+
+The current integrated prototype also supports opt-in official-source observations, shared-evidence revision and binding review, assessment currency, batched reassessment, version-bound native risk evaluation, monitoring health, retention and structured generated-output checks. A separate unmerged draft adds semantic review and encrypted telemetry lifecycle extensions. These capabilities are documented rather than depicted in the earlier screenshots.
+
+See the [current status](status.md) and [research evidence](research.md). This is not a hosted demonstration, independent acceptance or production deployment.

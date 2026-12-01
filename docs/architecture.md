@@ -1,18 +1,23 @@
 # Architecture overview
 
-GovTrace is a full-stack TypeScript research prototype. A React interface communicates with an Express/Node.js application backed by PostgreSQL. Docker Compose supports local evaluation, with automated tests including Playwright browser workflows.
+GovTrace is a full-stack TypeScript research prototype: React, Express/Node.js and PostgreSQL, with opt-in Python/SQLite telemetry and an MLflow research-model integration. Docker Compose supports local evaluation; Playwright exercises browser workflows.
 
 | Component | Role |
 | --- | --- |
-| System registry | Represents registered systems and their declared use cases |
-| Policy registry | Retains versioned, section-linked policy controls |
-| Assessment engine | Evaluates encoded controls against recorded evidence and declared applicability |
-| Impact analysis | Compares policy versions and identifies potentially affected systems |
-| Work queue | Tracks reassessment tasks, status and due dates |
-| Human review | Records reviewer decisions independently of assessment findings |
-| History | Preserves assessment snapshots and recorded decisions |
-| Risk monitoring | Records configured measures and threshold observations |
+| System/model registry | Registered systems, declared use cases and version-bound research model identities |
+| Policy registry and source monitoring | Versioned controls, applicability declarations, official-source observations and reviewer review signals |
+| Assessment/impact engine | Deterministic evaluation and per-system policy-change comparison |
+| Evidence lifecycle | Immutable artifact revisions, explicit bindings, withdrawal, impact previews, compatibility review and historical provenance |
+| Assessment currency and queue | Scoped review tasks, batched confirmation and stale assessment advisories |
+| Reviewer authorization | Independent role separation, decisions, reassessment and defined authorization holds |
+| Native risk evaluator | Configured drift, calibration, coverage, missingness, risk thresholds and structured output checks |
+| Telemetry collector | Opt-in version-bound fixed windows, exact retries and dual acknowledgment before disposal |
+| Monitoring and retention | Health status, opt-in notifications, controlled local retention, historical records and authorized disposition |
 
-The prototype separates the assessment finding from the human decision. A reviewer decision does not convert an unresolved engine finding into a satisfied control.
+A reviewer decision is separate from an engine finding. Previous decisions remain historical; a new policy, applicable evidence or measured breach can require new work. A source observation alone does not change an active policy version.
 
-The architecture supports local evaluation using fictional data. It is not a production security certification, enterprise deployment guide or complete compliance platform. No internal security configurations or proprietary implementation details are included.
+## Draft architecture extension (not merged)
+
+The separately qualified draft adds pinned semantic evaluation and selected evidence disclosure, reviewer correction history, native reassessment, retention-bound reviewer access, archive rotation/compaction and optional active-spool encryption. It is not the main-branch architecture or a production security guarantee. The draft uses synthetic acceptance fixtures, and human bilingual acceptance remains pending.
+
+The [status matrix](status.md) records implementation state and limitations. No proprietary code, internal security configuration or deployment credentials are included.

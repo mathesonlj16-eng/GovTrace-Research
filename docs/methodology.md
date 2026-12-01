@@ -1,35 +1,34 @@
 # Methodology
 
-This page describes how the amendment replays reported in the [README](../README.md) and [research notes](research.md) were produced, and what they can and cannot show.
+## Policy amendment replay
 
-## Question
+The original question was whether the impact engine identifies the same per-system control changes expected from two versions of an encoded policy.
 
-When a policy instrument is amended, does the impact engine identify the same per-system control changes that a careful reader of the two versions would expect?
+1. Encode historical versions of Canada's [Directive on Automated Decision-Making](https://www.tbs-sct.canada.ca/pol/doc-eng.aspx?id=32592), including applicability.
+2. Build fictional portfolios of 14 and 15 systems with recorded evidence.
+3. Define expected control changes by hand. The 2021–2023 answer key was committed before the 2021 encoding and remained frozen; the 2023–2025 key was developed alongside the encoding and revised.
+4. Replay through the local application API/PostgreSQL and score changes per system/control against the key.
 
-## Procedure
+| Replay | Expected | Matched |
+| --- | ---: | ---: |
+| 2023–2025 | 386 | 386 |
+| 2021–2023 | 218 | 218 |
 
-1. **Encode two policy versions.** Historical versions of Canada's [Directive on Automated Decision-Making](https://www.tbs-sct.canada.ca/pol/doc-eng.aspx?id=32592) were encoded as versioned, section-linked controls, including their applicability conditions.
-2. **Build a fictional portfolio.** A set of fictional AI systems was registered, with declared use cases and recorded evidence (14 systems for the 2023 to 2025 replay, 15 for 2021 to 2023).
-3. **Define the expected changes by hand.** The developer recorded expected control and applicability changes per system. These steps describe the elements of both replays, not their exact chronological order: the 2021–2023 answer key was committed before the 2021 encoding was written and remained frozen throughout testing. The earlier 2023–2025 key was developed alongside the encoding and revised. The second design reduces post-hoc fitting but is not independent validation.
-4. **Run the comparison.** The engine compared the two encoded versions across the portfolio and produced its own per-system list of control-level changes.
-5. **Score the match.** Each engine result was compared with the hand-written expectation. A change counts as matched only when the engine and the expectation agree for that system and control. Both reported runs matched all expected changes and reported no extra changes. The private validation reports describe replay through the application API and PostgreSQL in a local laboratory environment.
+The tested evidence-version regression was rerun after correction. The same developer authored the encodings and expectations, so a shared misreading can pass both.
 
-| Replay | Fictional systems | Expected per-system changes | Matched |
-| --- | ---: | ---: | ---: |
-| 2023 to 2025 | 14 | 386 | 386 |
-| 2021 to 2023 | 15 | 218 | 218 |
+## Extended research designs
 
-## What the result shows
+- **Matched encoded-input comparison:** identical inputs/evidence, common developer keys for scoring, independently implemented formula comparator, paired computation timings. Repeated templates are not independent systems. Preserve ties and unfavorable results.
+- **Native comparator lifecycle:** pinned upstream version, separate native update and recommended versioned/mapped paths, before/after snapshots and evidence provenance. A generated crosswalk is not measured human effort. Separate evidence-lifecycle checkpoints test default and configured workflow paths.
+- **Dependency and shared-evidence experiments:** generated reference scenarios and local native transaction/restart fixtures; separate predecessor research from integrated product qualification. Compare targeted task counts, confirmation operations and resource costs without inferring human time.
+- **Native risk:** actual held-out model predictions, independent numerical reference, controlled degraded and missing-data cohorts, recorded receipts, threshold decisions and recovery. Distinguish unknown from zero and collection health from risk state.
+- **Generated output:** separate simple and harder synthetic protocols, strict structured predicates, repeated responses, matched channels, provenance and native replay. Distinguish post-result illustrative thresholds from predeclared evaluation. Valid structure and repeated agreement are not correctness.
+- **Software qualification:** pin candidate versions, separate unit/native/browser/Python gates, migrations, role restrictions, isolated services, optional flags, skipped checks and hosted workflow status. Do not add counts across candidates or treat CI as independent human acceptance.
 
-A full match shows that the engine applies the encoded rules consistently with the developer's own reading of the policy, across these fictional systems.
+## Evidence discipline
 
-## What it does not show
+A report archive preserves historical results without rerunning them. Merged code, unmerged drafts, default-off functionality, unpublished policies, and pending human/operational evidence are separate states. The December 1 documentation update summarizes private records; it is not a fresh experimental execution.
 
-- **It is not independent validation.** The same developer wrote the encodings, the portfolio and the expected changes. Neither key was independently authored, so a shared misreading of the policy could go undetected.
-- **It is not a measure of general accuracy.** The counts are control-level changes for specific fictional systems, not a sample of real systems or amendments.
-- **It is not legal interpretation.** Encoding policy text requires judgment, and the reported replays do not establish independent qualified legal or policy review.
-- **It does not cover live operation.** The replays do not test monitoring of external policy sources, real organizational data or production scale.
+Independent qualified policy review, blinded bilingual human acceptance, a matched human-workflow study, sustained operation and production deployment/security qualification remain unverified or pending. No general legal accuracy, competitive superiority, safety or labour-saving claim follows from these experiments.
 
-## Evidence-version regression
-
-An earlier replay showed that evidence collected under an older control definition could still produce a satisfied finding after the definition changed. After the engine was corrected, rerunning the tested replay produced zero incorrectly carried-forward satisfied findings. This is a regression check on one replay, not a guarantee for every future amendment or evidence type.
+See [research notes](research.md) and [capability status](status.md). Raw data and implementation are private, limiting external reproducibility.

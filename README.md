@@ -1,75 +1,67 @@
 # GovTrace
 
-**AI governance research prototype for policy-change impact analysis and evidence-backed reassessment.**
+**AI governance research prototype for continuous policy and evidence change impact, traceable reassessment and model-risk oversight.**
 
-GovTrace explores a practical question: when a policy changes, how can an organization identify which AI systems, obligations and prior assessments need attention without losing the history of earlier decisions?
+GovTrace explores a practical question: when an AI system, its governing policy, its supporting evidence or its measured risk changes, how can an organization determine which prior decisions need attention without losing their history?
 
-Built independently by Lucas Matheson. This repository is a public research showcase: documentation, methodology and screenshots. The prototype's source code is kept in a separate private repository.
-
-## The problem
-
-Organizations must keep AI systems aligned with evolving requirements. A policy amendment can change applicability, evidence expectations or oversight obligations. A static compliance register may not make it clear which existing assessments need to be revisited.
-
-GovTrace connects versioned policy controls, system records, evidence, risk observations and human review so changes can be translated into traceable reassessment work.
-
-[View the demo walkthrough](docs/demo.md) · [Read the methodology](docs/methodology.md) · [Explore the architecture](docs/architecture.md)
+Built independently by Lucas Matheson. This public research showcase contains documentation, methodology and illustrative screenshots. The application source and raw research artifacts remain in a separate private repository.
 
 ## Working prototype
 
 ![GovTrace work queue with fictional reassessment tasks](screenshots/work-queue.png)
 
-*Actual prototype screenshot using fictional systems and demonstration accounts.*
+*Actual earlier prototype screenshot using fictional systems and demonstration accounts; it does not depict every current feature.*
 
-- **Policy-change impact:** compare encoded policy versions and identify affected registered systems.
-- **Evidence-backed assessments:** retain evidence references and assessment snapshots; flag outdated evidence for review.
-- **Human oversight:** assign reassessment tasks and record reviewer decisions separately from engine findings.
-- **Risk monitoring:** record measures, thresholds and observations for data, model and output risks.
-- **Traceability:** retain prior assessments, policy versions and decision history.
+- **Policy monitoring and impact:** opt-in monitoring of selected official Canadian federal AI governance sources, versioned policy controls, per-system applicability and targeted reassessment. Source observations are not automatic legal interpretations or policy publication.
+- **Evidence lifecycle:** immutable evidence revisions and explicit system/control bindings, scoped impact previews, reviewer-confirmed compatibility, withdrawal, assessment currency and controlled retention/disposition.
+- **Human oversight:** role-separated review, batched reassessment, historical decisions, and defined production-entry and research authorization holds.
+- **Model-risk monitoring:** native evaluation of version-bound model outputs, drift, calibration, coverage, missingness and configured thresholds; scheduled MLflow collection and recovery.
+- **Operational telemetry:** opt-in windowed collection, durable acknowledgments and retries, monitoring health and alerts, controlled local retention and bounded deterministic checks of structured generated responses.
+
+[Architecture](docs/architecture.md) · [Research findings](docs/research.md) · [Methodology](docs/methodology.md) · [Demonstration](docs/demo.md) · [Current capability and evidence status](docs/status.md)
 
 ## Selected research results
 
 | Developer-run experiment | Recorded result |
 | --- | --- |
-| 2023–2025 Directive on Automated Decision-Making amendment replay | 386 of 386 developer-defined expected per-system changes matched, across 14 fictional systems |
-| 2021–2023 amendment replay | 218 of 218 developer-defined expected per-system changes matched, across 15 fictional systems |
-| Evidence-version regression after correction | 0 incorrectly carried-forward satisfied findings in the tested replay |
+| 2023–2025 DADM amendment replay | 386/386 expected per-system changes across 14 fictional systems |
+| 2021–2023 DADM amendment replay | 218/218 across 15 fictional systems |
+| Matched formula-table comparison | Both arms: 100/100 impact flags and reasons; 2,122 true positives; zero false positives or false negatives |
+| Shared policy/evidence reassessment | 11 expected review targets; tested portfolios of 10, 100 and 1,000 systems |
+| Scheduled actual-model risk measurement | Normal 866/900 correct; blank-input 92/900; breach and recovery recorded |
+| Native confidence/drift evaluation | Independent Python values matched native calculations to nine decimals on tested digits cohorts |
+| Local generated-output experiments | Simple 100/100 versus harder 68/100 strict correctness; native replay recorded breach and recovery |
 
-**Read these with care.** The expected changes were written by the same developer who wrote the policy encodings. Neither replay used an independently authored answer key. In the 2021–2023 replay, the developer committed the key before implementing the 2021 encoding and kept it frozen during testing. This reduces post-hoc fitting but cannot rule out shared interpretation errors. These are not independent validation, legal compliance certification, or evidence of production performance. See the [methodology](docs/methodology.md) and [research notes](docs/research.md).
+These are distinct, bounded developer-run experiments, not a single accuracy or performance claim. The matched formula comparator tied GovTrace on the scored outcomes and was faster in the measured computation-only workload. The original keys were developer-authored; the native competitor pilots and model experiments were not independent human trials. See [research notes](docs/research.md) for details and negative findings.
 
 ## What I built
 
-- A full-stack TypeScript application: React front end, Express/Node.js API and PostgreSQL storage, run locally with Docker Compose.
-- A deterministic engine that evaluates versioned, section-linked policy controls against recorded evidence and compares policy versions per system.
-- Role-separated workflows (for example editor and reviewer accounts), with reviewer decisions stored separately from engine findings.
-- An English/French interface with machine-drafted translations; some engine messages, policy text and documentation remain English, and the French translations have not been independently reviewed.
-- Automated tests, including Playwright browser workflows, and a replay harness for historical policy amendments.
-
-## Architecture
-
-TypeScript · React · Express/Node.js · PostgreSQL · Docker Compose · Playwright
+TypeScript · React · Express/Node.js · PostgreSQL · Python · SQLite · MLflow · Docker Compose · Playwright
 
 ```mermaid
 flowchart TD
-    P[Versioned policy controls] --> A[Impact and assessment engine]
-    S[Registered AI systems] --> A
-    E[Evidence and risk observations] --> A
-    A --> Q[Reassessment work queue]
-    Q --> H[Human review]
-    H --> R[Historical decisions and audit records]
-    A --> R
+    P[Policy versions and source observations] --> A[Impact and assessment engine]
+    S[Registered AI systems and model versions] --> A
+    E[Evidence revisions and bindings] --> A
+    T[Instrumented model output windows] --> M[Native risk evaluation]
+    M --> A
+    A --> Q[Targeted reassessment queue]
+    Q --> H[Human review and authorization]
+    A --> R[Historical assessments and audit records]
+    H --> R
 ```
 
-The assessment logic is deterministic. The prototype supports review; it does not autonomously decide legal compliance.
+The deterministic assessment engine assists review; it does not autonomously decide legal compliance. The English/French interface is not independently translation-validated.
 
-[Architecture overview](docs/architecture.md) · [Methodology](docs/methodology.md) · [Research notes](docs/research.md) · [Demonstration walkthrough](docs/demo.md)
+## Project status — December 1, 2026
 
-## Project status
+The consolidated telemetry and deterministic generated-output release is merged into the private application main branch. A separate draft extends it with semantic evidence review, corrections, governed telemetry archival and optional active-spool encryption. Both recorded candidate heads passed hosted checks; the draft remains unmerged, and the release hold and independent acceptance gates remain in place. Appendix C monitoring is experimental and default-off; federal policy drafts remain unpublished.
 
-Independent research prototype under active development. Screenshots and test portfolios use fictional data. Policy encodings require qualified review. Continuous automated monitoring of external policy sources and enterprise-scale deployment are not established by these results.
+No production deployment, independent legal certification, independent bilingual acceptance, completed sustained-operation result or general commercial superiority is claimed. See the [status matrix](docs/status.md) for precise boundaries.
 
 ## Reproducing the results
 
-The results above cannot be reproduced from this repository alone. The implementation is not open source or publicly deployed, and no application code or raw replay artifacts are distributed here. The [methodology](docs/methodology.md) describes how the replays were run, so the approach can be assessed even though the run itself cannot be repeated from these files.
+The implementation, raw replay artifacts and private validation records are not distributed here. The [methodology](docs/methodology.md) explains the designs and limitations, but these results cannot be independently reproduced from this showcase alone.
 
 ## Author
 
