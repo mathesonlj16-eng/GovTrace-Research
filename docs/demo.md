@@ -28,8 +28,8 @@ The workflow demonstrates a possible approach to keeping system governance align
 
 ## Beyond the screenshots
 
-The current integrated prototype also supports opt-in official-source observations, shared-evidence revision and binding review, assessment currency, batched reassessment, version-bound native risk evaluation, monitoring health, retention and structured generated-output checks. A separate unmerged draft adds semantic review and encrypted telemetry lifecycle extensions. These capabilities are documented rather than depicted in the earlier screenshots.
+The current integrated prototype also supports opt-in official-source observations, shared-evidence revision and binding review, assessment currency, batched reassessment, version-bound native risk evaluation, monitoring health, retention and structured generated-output checks. Semantic review and encrypted telemetry lifecycle extensions, departmental governance, external governance claims and recovery safeguards are now integrated. PDF source triage, signed traces and governed inference remain unmerged development. These capabilities are documented rather than depicted in the earlier screenshots.
 
-See the [current status](status.md) and [research evidence](research.md). This is not a hosted demonstration, independent acceptance or production deployment.
+See the [current status](status.md) and [research evidence](research.md). These screenshots do not depict the later integrated features or draft candidate, nor independently establish acceptance.
 
 [View the full screenshot gallery](gallery.md).

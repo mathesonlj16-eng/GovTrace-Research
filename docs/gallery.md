@@ -2,7 +2,7 @@
 
 ## Current application captures
 
-Actual application screenshots from an isolated fictional browser-test portfolio, captured 2026-12-01 (source revision e1b3d7ef3157). These depict the integrated workflows exercised by the gallery runner, not the separate semantic-governance draft. The screenshots are not independent acceptance or production qualification.
+Actual application screenshots from an isolated fictional browser-test portfolio, captured 2026-12-01 (source revision e1b3d7ef3157). These depict the integrated workflows exercised by the gallery runner, not the later integrated semantic-governance and organizational features or the December 2 draft release. The screenshots are not independent acceptance or production qualification.
 
 ### Governance overview
 
