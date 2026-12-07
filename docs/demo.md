@@ -1,6 +1,6 @@
 # Demonstration walkthrough
 
-This walkthrough describes an earlier local prototype workflow using fictional systems. The screenshots are historical and do not show all current functionality. It is not a hosted interactive demo or a video recording.
+This walkthrough describes the core workflow using fictional systems. The screenshots were taken on December 6, 2026 and do not show every feature. It is not a hosted interactive demo or a video recording.
 
 ## 1. Inspect a policy change
 

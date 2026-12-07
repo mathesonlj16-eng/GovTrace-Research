@@ -1,115 +1,82 @@
 # GovTrace
 
-**Continuous AI governance — from policy, evidence and model-risk changes to targeted reassessment and traceable human decisions.**
+**AI governance software that tells you which approvals need another look when a policy, its evidence or a model's risk changes, and keeps a record of who decided what and why.**
 
-GovTrace is an independently developed full-stack AI governance research prototype. It connects policy, evidence, organizational obligations, system ownership and measured model risks to the approvals that rely on them, so changes can trigger targeted reassessment without erasing earlier decisions.
+GovTrace is a full-stack research prototype I built independently. It links registered AI systems to versioned, section-cited policy obligations, the evidence that answered each obligation, measured model risk, and separate human review decisions. When something on which an approval depends changes, GovTrace sends only the affected systems back for review and keeps the earlier decision history intact.
+
+In December 2026 I submitted GovTrace to the Government of Canada's Innovative Solutions Canada challenge, *AI Decision-Making Process Visibility, Traceability and Compliance Governance*. Submitting a proposal does not mean it has been reviewed, selected or endorsed.
 
 [Visual walkthrough](docs/gallery.md) · [Architecture](docs/architecture.md) · [Research results](docs/research.md) · [Methodology](docs/methodology.md) · [Implementation status](docs/status.md)
 
+<a href="docs/gallery.md#2-reassessment-work-queue"><img src="screenshots/work-queue.png" alt="GovTrace work queue showing reassessment tasks for fictional AI systems after policy changes, two of them overdue" width="760"></a>
+
+*Application capture, December 6, 2026. All systems, people and evidence are fictional.*
+
 ## The problem
 
-An AI system can be approved today and require a new review tomorrow. A policy amendment may introduce a new obligation; a shared evidence document may change; a model may deteriorate after evaluation. Static compliance registers and isolated model dashboards do not, by themselves, connect these events to the decisions that depend on them.
+An AI system can be approved today and need another review tomorrow. A policy amendment can add an obligation, a shared evidence document can change, or a model can deteriorate after it was evaluated. Static compliance registers and separate model dashboards don't connect those events to the decisions that depend on them, so teams either miss the change or reopen everything.
 
-GovTrace brings these dependencies into one review workflow: **identify the change, determine its affected scope, route reassessment work, and preserve the original decision history.** It supports human oversight rather than making autonomous legal determinations.
+GovTrace puts those dependencies in one review workflow: **identify the change, work out which systems and obligations it affects, route review work to the owners, and keep the original decision on record.** It supports human oversight. It does not make legal determinations.
 
-## Working software
+## How it works
 
-<a href="docs/gallery.md#governance-overview"><img src="screenshots/current/governance-overview.png" alt="GovTrace governance overview with risk, review work and federal policy sources" width="760"></a>
-
-*Actual application capture, December 1, 2026. Fictional test portfolio; scheduled external source monitoring is disabled in this example. These captures predate the latest integrated release.*
-
-| Workflow | What GovTrace does |
+| Step | What GovTrace does |
 | --- | --- |
-| Policy change intelligence | Compares versioned policy controls and applicability; monitors selected official Canadian federal sources when enabled and routes potential changes for review. |
-| Revision-aware evidence | Records immutable evidence fingerprints and explicit control bindings; previews affected systems, tracks compatibility and flags stale assessments. |
-| Targeted reassessment | Groups affected obligations into review work, records reviewer decisions separately from engine findings and retains historical assessments. |
-| Model-risk oversight | Evaluates version-bound model outputs against configured drift, calibration, coverage and other risk measures; supports MLflow-based evaluation and research authorization holds. |
-| Operational telemetry | Collects fixed windows with durable acknowledgments, exact retries, monitoring health, opt-in alerts, controlled retention, semantic review and encrypted archival. |
-| Departmental governance | Tracks organizational obligations and system dependencies, ownership transfers, controlled records disposition and residency rules. |
-| Interoperability and decision traces | Imports attributed external governance claims without treating them as native approvals; records multi-step AI decisions, tool use and actions. |
+| Encode the rules | Stores policies such as the Directive on Automated Decision-Making as versioned controls, each citing its section of the official text. |
+| Record the evidence | Binds each piece of evidence to the exact control wording it answered, so reworded obligations are flagged for re-confirmation instead of silently passing. |
+| Detect what changed | Compares policy versions, official source text and evidence revisions, and lists the affected systems before anything is confirmed. |
+| Route the work | Creates reassessment tasks with owners and due dates; overdue work and unowned risk breaches block new approvals. |
+| Separate the decision | The engine's finding and the reviewer's approval are stored separately; reviewers can't approve their own work, and audit history is append-only. |
+| Watch model risk | Computes accuracy, missing data, subgroup gaps, drift and other measures from submitted evaluation records against owner-set thresholds. |
 
-### See the workflow in action
-
-| Evidence revision impact | Targeted reassessment |
+| Policy amendment impact | Show how a finding was reached |
 | :--- | :--- |
-| [<img src="screenshots/current/evidence-impact-preview.png" alt="Preview of affected system and control before confirming an evidence revision" width="350">](docs/gallery.md#evidence-revision-impact) | [<img src="screenshots/current/reassessment-queue.png" alt="Reviewer queue with two reassessment tasks" width="350">](docs/gallery.md#batched-policy-reassessment) |
+| [<img src="screenshots/policy-impact.png" alt="Policy change impact view: Directive on Automated Decision-Making encoding v1 to v2 flags 2 of 6 fictional systems for reassessment" width="350">](docs/gallery.md#1-policy-change-impact) | [<img src="screenshots/dadm-amendment-trail.png" alt="Finding trail for one control: source section, control wording, why it applies and the older wording the evidence answered" width="350">](docs/gallery.md#6-how-a-finding-was-reached) |
 
-[Source text comparison](docs/gallery.md#policy-source-comparison) · [Risk breach and reviewer rejection](docs/gallery.md#risk-history-and-reviewer-rejection) · [French and mobile views](docs/gallery.md#shared-evidence-workspace)
+[Reviewer decision](docs/gallery.md#3-evidence-backed-assessment-and-reviewer-decision) · [Risk measures](docs/gallery.md#4-risk-measures-and-thresholds) · [French interface](docs/gallery.md#5-french-work-queue) · [Full gallery](docs/gallery.md)
 
-The [full screenshot gallery](docs/gallery.md) documents the actual integrated application with fictional records, including historical and current captures.
+## Main research result
 
-## Engineering highlights
+Can an approval be marked for re-review when its recorded basis changes, without reopening unrelated approvals? I ran two protocol-first studies comparing GovTrace with a modelled rule that reopens every approval tied to a changed policy.
 
-Built as an independent, end-to-end software project using **TypeScript, React, Express/Node.js, PostgreSQL, Python, SQLite, MLflow, Docker Compose and Playwright**.
-
-- **Transactional integrity:** PostgreSQL-backed versioned records, scoped reassessment, atomic workflow transitions and rollback tests.
-- **Authorization and governance:** role-separated editing and review, restricted database principals, independent disposition approval, retention and legal holds.
-- **Traceability:** historical assessment inputs, policy and evidence revision provenance, audit history and explicit reviewer decisions.
-- **Reliable collection:** version-bound inference windows, durable receipts, duplicate detection, retry/restart recovery and controlled telemetry disposal.
-- **Validation and usability:** unit, native PostgreSQL/HTTP, Python and Chromium suites; migration and permission checks; English/French and responsive interfaces; controlled real-model and external-service integration tests.
-
-```mermaid
-flowchart TD
-    P[Policy versions and source observations] --> A[Assessment and impact engine]
-    S[Registered systems and model versions] --> A
-    E[Evidence revisions and bindings] --> A
-    T[Model output telemetry] --> M[Native risk evaluation]
-    M --> A
-    A --> Q[Targeted reassessment queue]
-    Q --> H[Human review and authorization]
-    A --> R[Historical assessments and audit records]
-    H --> R
-```
-
-[Explore the architecture](docs/architecture.md)
-
-## Research and validation
-
-### Selective reassessment: the central research question
-
-Can an approval be marked for re-review when its recorded basis changes, without reopening unrelated approvals? Two developer-run, protocol-first studies compare GovTrace against modelled version-only and broad reopening rules.
-
-| Study | Required re-reviews | GovTrace re-reviews (missed / extra) | Broad reopening rule | Reduction in re-reviews |
+| Study | Re-reviews actually required | GovTrace (missed / extra) | Reopen-everything rule | Fewer re-reviews |
 | --- | ---: | ---: | ---: | ---: |
 | 30 fictional systems, 300 seeded changes | 916 | 975 (0 / 59) | 1,540 | 37% |
 | 14 fictional systems, federal policy encodings and one real amendment | 938 | 938 (0 / 0) | 2,105 | 55% |
 
-The second row is the corrected analysis of 298 effective changes from 300 generated events. The raw scoring reported 10 misses caused by two no-op events; a same-seed rerun established that neither changed the system's declarations. It was run on the released application plus an unmerged candidate. Both studies use developer-authored expected outcomes and modelled rules, not named competing products or measured reviewer time. See the [full study summaries and correction](docs/research.md#selective-reassessment-studies).
+GovTrace missed no required re-review in either study. The expected outcomes were written by me before scoring, and the comparison rules are modelled, not named commercial products, so this measures targeting accuracy, not reviewer time saved. The second row is a corrected analysis; the correction and the other experiments (historical policy amendment replays, real-model risk monitoring, interoperability and recovery tests, including negative findings) are in [the research notes](docs/research.md).
 
-### Other experiments
+## Engineering
 
-| Experiment | Recorded developer-run result |
-| --- | --- |
-| Historical Canadian Directive on Automated Decision-Making amendments | 386/386 and 218/218 expected per-system changes matched across fictional portfolios of 14 and 15 systems, respectively. |
-| Matched formula-table comparison | Both arms matched 100/100 impact flags and reasons; 2,122 true positives, zero false positives or false negatives. |
-| Shared policy and evidence reassessment | Exact 11-review fixture; portfolio exercises at 10, 100 and 1,000 systems. |
-| Actual-model risk monitoring | Normal inputs: 866/900 correct; blank inputs: 92/900. Breach and subsequent recovery recorded. |
-| Native calibration and drift | Independent Python reference and native calculations matched to nine decimal places in tested digits cohorts. |
-| Local generated-output evaluation | Simple protocol: 100/100 strict correctness; harder protocol: 68/100. Native replay recorded breach and recovery. |
-| Two real local LLMs | Native measures matched separate recounts for all six configured criteria; both models reached 80/100 route accuracy and approval was blocked on breach. |
-| Real governance interoperability | CISO Assistant v4.3.5: one audit, six requirements and one evidence record imported; replay produced zero new writes; external findings stayed unverified. |
-| Database interruption remediation | Separate real-server recovery test survived five database restarts with 417 acknowledged gate decisions and none missing. |
+Built with **TypeScript, React, Express/Node.js, PostgreSQL, Python, MLflow, Docker Compose and Playwright**.
 
-**Software qualification:** The earlier consolidated application candidate passed both recorded hosted workflows, 375 unit, 175 native PostgreSQL/HTTP and 28 browser checks on its runtime-identical local candidate, with three integration skips. A newer unmerged December 2 candidate recorded 397 unit, 209 integration and 35 Chromium passes (two integration skips; one environment failure resolved in a focused rerun). Its hosted jobs were blocked before startup. Counts belong to different pins; they are not additive or fresh tests of public documentation.
+- **Data integrity:** versioned records, immutable assessment snapshots, append-only audit history and review rules enforced by database triggers.
+- **Access control:** separate administrator, editor and reviewer roles; self-review blocked; restricted database accounts; hashed sessions, CSRF and same-origin checks, login rate limiting.
+- **Traceability:** every finding can be rebuilt from its source section, control wording, applicability and the evidence that answered it; signed evidence packages can be verified offline.
+- **Bilingual:** the whole interface is available in English and French, and a test fails the build if any text lacks French.
+- **Testing:** on the December 6 release candidate, 579 unit tests, 279 PostgreSQL integration tests (9 skipped, covered by separate runs) and 48 browser tests passed in local runs, and a second, separate run repeated those results.
 
-**Comparative findings:** The formula comparator tied GovTrace on the scored outcomes and was faster in the bounded computation-only test. Native CISO Assistant lifecycle experiments also identified substantial existing capabilities and specific workflow differences. The research does not establish universal superiority or human time savings.
-
-[Detailed results and negative findings](docs/research.md) · [Experimental methodology](docs/methodology.md) · [Qualification scope](docs/status.md)
-
-## Development status — December 2, 2026
-
-**Integrated private application:** policy/evidence reassessment, governed source registry and assisted interpretation, organizational obligations and records, identity and access governance, external claims and CISO Assistant integration, agent decision traces, semantic evaluation, telemetry retention and encrypted archival, and database/MLflow recovery safeguards. Appendix C remains opt-in advisory; unpublished encodings are not active. A restricted-role hosted demonstration and a separate developer-operated Canadian-host installation have been exercised with fictional data.
-
-**Unmerged development:** the December 2 consolidated candidate adds page-cited PDF policy triage, signed workload traces, a governed inference gateway, overdue obligation/remediation escalation, demo improvements and accessibility/localization checks. Independent audit-integrity checkpoints and encrypted point-in-time disaster recovery are separate drafts. The latter is still being qualified. See the [implementation status](docs/status.md) for boundaries, integration ancestry and release blockers.
+```mermaid
+flowchart TD
+    P[Policy versions and official source text] --> A[Assessment and impact engine]
+    S[Registered systems and model versions] --> A
+    E[Evidence revisions and bindings] --> A
+    T[Model evaluation records] --> M[Risk measures]
+    M --> A
+    A --> Q[Targeted reassessment queue]
+    Q --> H[Human review and approval]
+    A --> R[Historical assessments and audit records]
+    H --> R
+```
 
 ## Scope and limitations
 
-GovTrace is a research prototype, not a certified production compliance service. The research uses fictional portfolios, developer-authored encodings and bounded model evaluations. A completed 48-hour experiment exposed recovery problems and observation gaps; subsequent targeted remediation is not a clean repeat of sustained operation. Independent policy interpretation, human-workflow and bilingual acceptance, and production qualification remain outstanding. Neither source monitoring nor model checks establish legal compliance or general AI safety.
+GovTrace is a research prototype, not a certified or production compliance service. It has only been run with fictional data. The policy encodings are my own and have not been independently reviewed, and no study has measured real reviewers' time. A final release audit on December 6, 2026 rated it conditionally ready for demonstration on an isolated fictional-data setup, and not ready for production use. Neither the policy checks nor the model measures establish legal compliance or AI safety. See [implementation status](docs/status.md) for details.
 
-This public repository is a showcase of software, architecture and research findings. Application source and raw validation artifacts remain private; the experiments cannot be independently reproduced from this repository alone.
+This public repository shows the software, architecture and research findings. The application source and raw validation artifacts are private, so the experiments can't be reproduced from this repository alone.
 
 ## Author
 
-Lucas Matheson — Computer Science and Data Analytics
+Lucas Matheson, Computer Science and Data Analytics
 
 [GitHub profile](https://github.com/mathesonlj16-eng)

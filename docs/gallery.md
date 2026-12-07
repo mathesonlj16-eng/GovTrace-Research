@@ -1,8 +1,53 @@
 # Visual walkthrough
 
-## Current application captures
+## Walkthrough (December 6, 2026)
 
-Actual application screenshots from an isolated fictional browser-test portfolio, captured 2026-12-01 (source revision e1b3d7ef3157). These depict the integrated workflows exercised by the gallery runner, not the later integrated semantic-governance and organizational features or the December 2 draft release. The screenshots are not independent acceptance or production qualification.
+Actual application screenshots of the fictional demonstration portfolio, retaken on December 6, 2026 after the interface redesign. They are not mockups. All systems, people and evidence references are fictional, and the policy encodings are the developer's own, not official government data.
+
+### 1. Policy change impact
+
+A reviewer compares two versions of GovTrace's encoding of the Directive on Automated Decision-Making. Two of six fictional systems are flagged for reassessment; the other four have no identified change. Flags prompt human review and are not compliance findings.
+
+![Policy change impact](../screenshots/policy-impact.png)
+
+For a single system, the amendment replay summarizes what changed in its obligations and which evidence must be re-confirmed:
+
+![Amendment impact for one system](../screenshots/dadm-amendment-impact.png)
+
+### 2. Reassessment work queue
+
+Affected systems are routed to their owners with the reason, policy version and due date. Overdue tasks are marked and block new approvals.
+
+![Reassessment work queue](../screenshots/work-queue.png)
+
+### 3. Evidence-backed assessment and reviewer decision
+
+The engine finding, lifecycle status and reviewer decision are stored separately. Evidence references, certainty and the risk status at assessment time stay visible.
+
+![Reviewer decision and assessment](../screenshots/reviewer-decision.png)
+
+### 4. Risk measures and thresholds
+
+Owner-set warning and breach thresholds, recorded observations and their provenance. With no value in the measure's time window the result is "unable to determine", never a breach.
+
+![Risk measures](../screenshots/risk-measures.png)
+
+### 5. French work queue
+
+The same queue in French. This shows localization, not independently validated translation quality.
+
+![French work queue](../screenshots/work-queue-fr.png)
+
+### 6. How a finding was reached
+
+Each finding can be traced to its source section, the control wording assessed, why it applies to the system and the evidence that answered it. Here the evidence answered an older wording, so the finding is "unable to determine" until the owner re-confirms it.
+
+![Finding trail](../screenshots/dadm-amendment-trail.png)
+
+## Earlier feature captures (December 1, 2026)
+
+
+Actual application screenshots from an isolated fictional browser-test portfolio, captured 2026-12-01, before the December 5 interface redesign (source revision e1b3d7ef3157). These depict the integrated workflows exercised by the gallery runner, not the later integrated semantic-governance and organizational features or the December 2 draft release. The screenshots are not independent acceptance or production qualification.
 
 ### Governance overview
 
@@ -47,39 +92,5 @@ A manually recorded fictional missing-input observation breaches its threshold. 
 ![Reviewer rejection and breach](../screenshots/current/risk-review.png)
 
 [Risk observation history and provenance](../screenshots/current/manual-risk-history.png). This example contains one manual observation and no telemetry schedule; it does not demonstrate native drift, live inference, or recovery.
-
-## Historical demonstration
-
-These are actual GovTrace application screenshots from the earlier fictional demonstration portfolio, captured November 10, 2026. They are not mockups or proof that the latest features have been visually accepted. All displayed systems and evidence references are fictional.
-
-### 1. Policy change impact
-
-Compare encoded policy revisions and identify which registered systems need reassessment.
-
-![Policy change impact](../screenshots/policy-impact.png)
-
-### 2. Reassessment work queue
-
-Route affected systems to owners for review, with reasons, policy versions and due dates.
-
-![Reassessment work queue](../screenshots/work-queue.png)
-
-### 3. Evidence-backed assessment and reviewer decision
-
-The engine finding, lifecycle status and reviewer decision are distinct. Evidence references, certainty and recorded risk status remain visible.
-
-![Reviewer decision and assessment](../screenshots/reviewer-decision.png)
-
-### 4. Risk measures and thresholds
-
-This historical example shows manually recorded fictional risk observations, a warning and a within-threshold result. It does not depict the newer native inference or drift calculations.
-
-![Risk measures](../screenshots/risk-measures.png)
-
-### 5. French work queue
-
-The same fictional queue in French. This demonstrates localization, not independently validated translation quality.
-
-![French work queue](../screenshots/work-queue-fr.png)
 
 [Current capability status](status.md) · [Research evidence](research.md)
